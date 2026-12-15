@@ -24,3 +24,9 @@ def test_monitor_help_shows_settings_path(monkeypatch, capsys, appdata):
     expected = base / "logmon" / "settings.json"
     assert settings_path() == expected
     assert str(expected) in capsys.readouterr().out
+
+
+def test_monitor_without_settings_flag_leaves_settings_unset():
+    from logmon.cli import build_parser
+
+    assert build_parser().parse_args(["monitor"]).settings is None
